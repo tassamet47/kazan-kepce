@@ -79,11 +79,11 @@ h2{font-weight:800;font-size:32px;line-height:1.05;text-align:center;color:#FFC9
     <div class="hw"><b id="hWave"></b><div class="hbar"><i id="hBar"></i></div></div>
     <div class="chip"><img id="hG" alt="Altın"><span id="hGold">0</span></div>
   </div>
-  <div id="hint" hidden>Kazanda bir yere dokun, kepçe oraya dalsın. Canavarın balonundaki malzeme onu 2 kat doyurur.</div>
+  <div id="hint" hidden>Kepçeyi sağa sola kaydır, bırakınca dalar. Her turda tek hakkın var!</div>
 
   <section class="ov" id="home"><div class="mid">
     <h1>Kazan<em>Kepçe</em></h1>
-    <p class="lead">Kepçeyi daldır, ne çıkarsa fırlat. Aç canavarları tezgâha ulaşmadan doyur!</p>
+    <p class="lead">Her turda bir daldırış. Aç canavarlar adım adım geliyor, tezgâha varmadan doyur!</p>
     <div class="places" id="places"></div>
     <div class="row"><button class="b" data-a="shop">Mutfağı güçlendir</button><button class="b" data-a="how">Malzemeler</button></div>
     <div class="goldbar gold"></div>
@@ -106,11 +106,11 @@ h2{font-weight:800;font-size:32px;line-height:1.05;text-align:center;color:#FFC9
 
   <section class="ov" id="shop" hidden><div class="mid"><h2>Mutfak</h2><p class="lead" style="margin-top:4px">Buradaki güçler hep kalır.</p><div class="goldbar gold"></div><div class="places" id="metas"></div><div class="row"><button class="b go" data-a="back">Tamam</button></div></div></section>
 
-  <section class="ov" id="how" hidden><div class="mid"><h2>Malzemeler</h2><ul id="howL"></ul><p class="lead">Tek daldırışta aynı özel malzemeden 3 tane yakalarsan hepsi iki kat doyurur.</p><div class="row"><button class="b go" data-a="home">Tamam</button></div></div></section>
+  <section class="ov" id="how" hidden><div class="mid"><h2>Malzemeler</h2><ul id="howL"></ul><p class="lead">Canavarın balonundaki malzeme onu 2 kat doyurur. Tek daldırışta aynı özel malzemeden 3 tane yakalarsan hepsi iki kat doyurur.</p><div class="row"><button class="b go" data-a="home">Tamam</button></div></div></section>
 
   <section class="ov" id="pause" hidden><div class="mid"><h2>Mola</h2><div class="row"><button class="b go" data-a="resume">Devam et</button></div><div class="row" style="margin-top:9px"><button class="b" data-a="mute"></button><button class="b" data-a="quit">Oyunu bitir</button></div></div></section>
 </main>
-<script src="game.js?v=1"></script>
+<script src="game.js?v=2"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>/* Ziyaret sayacı: Her Gün 1 Proje ana sayfasındaki "En çok ziyaret edilenler" için. Cihaz başına günde 1 kez sayılır. */(function(){if(!/github\.io$/.test(location.hostname))return;try{var k='kazan-kepce',d=new Date().toISOString().slice(0,10),m='hg1v:'+k;if(localStorage.getItem(m)===d)return;localStorage.setItem(m,d);fetch('https://abacus.jasoncameron.dev/hit/hergun1proje/'+k,{keepalive:true}).catch(function(){})}catch(e){}})();</script>
 <!-- HG1X:start — ortak blok: ana site kartı, parlayan destek butonları, telefona kur, paylaşım paneli (tüm sitelerde aynı) -->
