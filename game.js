@@ -73,7 +73,7 @@ const snd = {
 
 /* ---------- ekran + düzen ---------- */
 const cv = $('cv'), g = cv.getContext('2d'); let H = 800, SC = 1, SH = 270, PT = 330, PB = 770; const X0 = 24, X1 = W - 24, COR = 118;
-function layout() { const b = $('app').getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2.5); H = W * b.height / b.width; SC = b.width * dpr / W; cv.width = Math.round(b.width * dpr); cv.height = Math.round(b.height * dpr); const old = PB; SH = cl(H * .35, 208, 320); PT = SH + 104; PB = H - 34; for (const p of balls) { p.y += PB - old; p.py += PB - old; } for (const l of ladles) if (l.st === 'idle') l.y = SH + 24 + l.R; bgC = null; $('app').style.setProperty('--u', b.width / W + 'px'); }
+function layout() { const b = $('app').getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2); H = W * b.height / b.width; SC = b.width * dpr / W; cv.width = Math.round(b.width * dpr); cv.height = Math.round(b.height * dpr); const old = PB; SH = cl(H * .35, 208, 320); PT = SH + 104; PB = H - 34; for (const p of balls) { p.y += PB - old; p.py += PB - old; } for (const l of ladles) if (l.st === 'idle') l.y = SH + 24 + l.R; bgC = null; $('app').style.setProperty('--u', b.width / W + 'px'); }
 let bgC = null;
 
 /* ---------- çizimler: malzemeler ---------- */
