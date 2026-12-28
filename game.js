@@ -258,7 +258,7 @@ function drawL(l, front) {
   g.restore();
 }
 function draw() {
-  if (!bgC) bg(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(bgC, 0, 0); const s = shake > .3 ? shake : 0; g.setTransform(SC, 0, 0, SC, rnd(-s, s) * SC * .4, rnd(-s, s) * SC * .4); g.lineJoin = 'round';
+  if (!bgC) bg(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(bgC, 0, 0); g.setTransform(SC, 0, 0, SC, 0, 0); g.lineJoin = 'round';
   /* ateş */ for (let i = 0; i < 9; i++) { const a = 60 + i * 38, h = 13 + 8 * Math.sin(time * 9 + i * 2.1); g.fillStyle = i % 2 ? '#FF8A2B' : '#FFC23D'; g.beginPath(); g.moveTo(a - 12, H + 2); g.quadraticCurveTo(a - 6, H - h, a, H - 6 - h); g.quadraticCurveTo(a + 7, H - h, a + 12, H + 2); g.fill(); }
   /* kazan içi */ const L = liq(); g.save(); potPath(g, 0); g.clip(); const q = g.createLinearGradient(0, L, 0, PB); q.addColorStop(0, 'rgba(255,150,50,.5)'); q.addColorStop(1, 'rgba(190,60,25,.6)'); g.fillStyle = q; g.beginPath(); g.moveTo(0, H); for (let a = 0; a <= W; a += 14) g.lineTo(a, L + Math.sin(a * .045 + time * 2) * 3 + Math.sin(a * .1 - time * 3) * 1.6); g.lineTo(W, H); g.fill(); g.restore();
   for (const l of ladles) drawL(l, 0); for (const p of balls) { const q = SPR[p.t]; if (p.t === 'nohut') g.drawImage(q.c, p.x - q.m, p.y - q.m, q.m * 2, q.m * 2); else put(p.t, p.x, p.y, 1, p.t === 'yogurt' ? 0 : p.a); } for (const l of ladles) drawL(l, 1);
@@ -274,8 +274,11 @@ function draw() {
 }
 
 /* ---------- döngü + girdi ---------- */
+// Fizik saniyede 60 adım; ekran 75/120/144 Hz ise iki adımın arası çizilir, yoksa her şey titreyerek ilerler
+const HAR = () => [balls, ladles, mons, proj, fly]; function izle() { for (const l of HAR()) for (const o of l) { o._x = o.x; o._y = o.y; o._h = o.h; } }
+function araCiz() { const k = Math.min(1, acc * 60), G = []; if (run && run.st !== 'pick') for (const l of HAR()) for (const o of l) { if (o._x === undefined) continue; const e = [o, o.x, o.y, o.h]; let q = 0; for (const [a, b] of [['x', '_x'], ['y', '_y'], ['h', '_h']]) if (typeof o[a] === 'number' && typeof o[b] === 'number' && Math.abs(o[a] - o[b]) < 60) { o[a] = o[b] + (o[a] - o[b]) * k; q = 1; } if (q) G.push(e); } draw(); for (const [o, x, y, h] of G) { if (x !== undefined) o.x = x; if (y !== undefined) o.y = y; if (h !== undefined) o.h = h; } }
 let paused = false, last = 0, acc = 0; const speed = () => S.x2 ? 2 : 1;
-function loop(t) { const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (!paused) { time += dt; if (run && run.st !== 'pick') { acc += dt * speed(); while (acc >= 1 / 60) { sim(1 / 60); acc -= 1 / 60; } } stepFx(dt); } if (!window.__noDraw) draw(); requestAnimationFrame(loop); }
+function loop(t) { const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (!paused) { time += dt; if (run && run.st !== 'pick') { acc += dt * speed(); while (acc >= 1 / 60) { izle(); sim(1 / 60); acc -= 1 / 60; } } stepFx(dt); } if (!window.__noDraw) araCiz(); requestAnimationFrame(loop); }
 const pos = e => { const b = cv.getBoundingClientRect(); return { x: (e.clientX - b.left) * W / b.width, y: (e.clientY - b.top) * W / b.width }; };
 let held = false; const canAim = () => run && run.st === 'play' && !paused, steer = a => { aim = a; if (canAim() && run.ph !== 'dip') ladles[0].want = a.x; };
 cv.addEventListener('pointerdown', e => { audio(); if (!canAim()) return; held = true; steer(pos(e)); try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
