@@ -66,7 +66,7 @@ h2{font-weight:800;font-size:32px;line-height:1.05;text-align:center;color:#FFC9
 #kki svg{width:min(70vw,300px);overflow:visible}#kki .k{animation:kd 1.15s cubic-bezier(.5,0,.3,1) both}@keyframes kd{0%{transform:translateY(-190px)}45%{transform:translateY(38px)}60%{transform:translateY(38px)}100%{transform:translateY(-46px)}}
 #kki .n{opacity:0;animation:kn .5s .95s both cubic-bezier(.2,1.6,.4,1)}@keyframes kn{from{transform:translateY(60px) scale(.2);opacity:0}to{opacity:1}}#kki .n circle{fill:#FFD98A;stroke:#2B1420;stroke-width:3}
 @media (prefers-reduced-motion:reduce){#kki{display:none}*{animation:none!important}}
-</style>
+[hidden]{display:none!important}</style>
 <!-- SEO:start (tools/seo.mjs üretir, elle değiştirme) -->
 <link rel="canonical" href="https://tassamet47.github.io/kazan-kepce/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -90,7 +90,7 @@ h2{font-weight:800;font-size:32px;line-height:1.05;text-align:center;color:#FFC9
     <h1>Kazan<em>Kepçe</em></h1>
     <p class="lead">Her turda bir daldırış. Aç canavarlar adım adım geliyor, tezgâha varmadan doyur!</p>
     <div class="places" id="places"></div>
-    <div class="row"><button class="b" data-a="shop">Mutfağı güçlendir</button><button class="b" data-a="how">Malzemeler</button></div>
+    <div class="row"><button class="b" data-il hidden>Ödüller</button><button class="b" data-a="shop">Mutfağı güçlendir</button><button class="b" data-a="how">Malzemeler</button></div>
     <div class="goldbar gold"></div>
     <div class="links"><button data-a="mute"></button><button data-a="share">Arkadaşına gönder</button></div>
     <div data-hg1-install></div>
@@ -115,7 +115,7 @@ h2{font-weight:800;font-size:32px;line-height:1.05;text-align:center;color:#FFC9
 
   <section class="ov" id="pause" hidden><div class="mid"><h2>Mola</h2><div class="row"><button class="b go" data-a="resume">Devam et</button></div><div class="row" style="margin-top:9px"><button class="b" data-a="mute"></button><button class="b" data-a="quit">Oyunu bitir</button></div></div></section>
 </main>
-<script src="game.js?v=5"></script>
+<script type="module" src="game.js?v=6"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>/* Ziyaret sayacı: Her Gün 1 Proje ana sayfasındaki "En çok ziyaret edilenler" için. Cihaz başına günde 1 kez sayılır. */(function(){if(!/github\.io$/.test(location.hostname))return;try{var k='kazan-kepce',d=new Date().toISOString().slice(0,10),m='hg1v:'+k;if(localStorage.getItem(m)===d)return;localStorage.setItem(m,d);fetch('https://abacus.jasoncameron.dev/hit/hergun1proje/'+k,{keepalive:true}).catch(function(){})}catch(e){}})();</script>
 <!-- HAK:start (tools/seo.mjs üretir) -->
