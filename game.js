@@ -1,4 +1,4 @@
-import * as I from './ilerleme.js?v=6'; import { tanit } from './ek.js?v=6';
+import * as I from './ilerleme.js?v=7'; import { tanit } from './ek.js?v=7';
 /* Kazan Kepçe — kepçeyi daldır, aç canavarları doyur. Tek dosya, bağımlılık yok. */
 (() => {
 'use strict';
@@ -144,8 +144,8 @@ function stepL(l, dt) {
 function pour(l) {
   const got = []; for (let i = balls.length - 1; i >= 0; i--) if (balls[i].l === l) { got.push(balls[i]); balls.splice(i, 1); } for (const p of balls) if (p.l === l) p.l = 0;
   if (!got.length || !run) return; const n = {}; got.forEach(p => n[p.t] = (n[p.t] || 0) + 1); got.sort((a, b) => ING[a.t].d - ING[b.t].d);
-  let best = null; for (const k of FAV) if (n[k] >= 3) best = k; if (best) { popT(`ÜÇLÜ ${ING[best].ad.toLocaleUpperCase('tr')}! ×2`, W / 2, PT + 40, '#FFD84D', 26); snd.combo(); shake = Math.max(shake, 5); }
-  got.forEach((p, i) => fly.push({ t: p.t, x: p.x, y: p.y, x0: p.x, y0: p.y, T: -i * .016, m: best === p.t ? 2 : 1 }));
+  let best = null; for (const k of FAV) if (n[k] >= 3) best = k; run.us = best ? (run.us || 0) + 1 : 0; const uk = Math.min(3, 1.5 + run.us * .5); /* üst üste üçlü: ×2, ×2,5, ×3 */ if (best) { popT(`ÜÇLÜ ${ING[best].ad.toLocaleUpperCase('tr')}! ×${String(uk).replace('.', ',')}`, W / 2, PT + 40, '#FFD84D', 26); snd.combo(); shake = Math.max(shake, 5); }
+  got.forEach((p, i) => fly.push({ t: p.t, x: p.x, y: p.y, x0: p.x, y0: p.y, T: -i * .016, m: best === p.t ? uk : 1 }));
 }
 
 /* ---------- koşu ---------- */
