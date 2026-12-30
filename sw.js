@@ -1,4 +1,4 @@
-const CACHE='kazan-kepce-v16';
+const CACHE='kazan-kepce-v17';
 const FILES=['./','index.html','game.js?v=11','ilerleme.js?v=11','ek.js?v=11','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('kazan-kepce-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
