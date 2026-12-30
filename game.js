@@ -1,4 +1,4 @@
-import * as I from './ilerleme.js?v=9'; import { tanit } from './ek.js?v=9';
+import * as I from './ilerleme.js?v=10'; import { tanit } from './ek.js?v=10';
 /* Kazan Kepçe — kepçeyi daldır, aç canavarları doyur. Tek dosya, bağımlılık yok. */
 (() => {
 'use strict';
@@ -314,7 +314,7 @@ const steer = (a, o) => { if (!canAim()) return; if (run.ph === 'aim') gez(a.x, 
 cv.addEventListener('pointerdown', e => { audio(); if (!canAim()) return; held = run.ph; steer(pos(e), OFS(e)); try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
 cv.addEventListener('pointermove', e => { if (held || e.pointerType === 'mouse') steer(pos(e), OFS(e)); });
 const birak = () => { if (!canAim()) return; if (run.ph === 'aim') { if (drop()) { if (!S.d1) { S.d1 = 1; save(); } hint(''); } } else if (run.ph === 'ver' && !run.oto) { const e = enYakin(ladles[0].vx); if (e) { servis(e); hint(''); if (!S.d3) { S.d3 = 1; save(); } } } };
-cv.addEventListener('pointerup', e => { const h = held; held = false; if (!h || !canAim() || h !== run.ph) return; steer(pos(e), OFS(e)); birak(); });
+cv.addEventListener('pointerup', e => { const h = held; held = false; if (!h || !canAim() || h !== run.ph) return; if (h === 'aim' && pos(e).y < PT) return; /* kazanın dışında bırakmak vazgeçmektir */ steer(pos(e), OFS(e)); birak(); });
 cv.addEventListener('pointercancel', () => held = false);
 addEventListener('keydown', e => { if (e.key === 'Escape' && run && !paused && run.st !== 'pick' && run.st !== 'end') { paused = true; show('pause'); return; } if (!canAim()) return; const l = ladles[0], d = { ArrowLeft: [-22, 0], ArrowRight: [22, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key]; if (d) { e.preventDefault(); if (run.ph === 'aim') gez(l.want + d[0], l.wy + d[1]); else if (run.ph === 'ver' && !run.oto && d[0]) { const c = canli().sort((a, b) => a.tx - b.tx), i = c.indexOf(enYakin(l.vx)); l.vx = c[cl(i + Math.sign(d[0]), 0, c.length - 1)].tx; } } if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && !document.activeElement?.closest?.('button')) { e.preventDefault(); audio(); birak(); } });
 function hint(m) { const h = $('hint'); h.textContent = m || ''; h.hidden = !m; }
