@@ -1,4 +1,4 @@
-import * as I from './ilerleme.js?v=10'; import { tanit } from './ek.js?v=10';
+import * as I from './ilerleme.js?v=11'; import { tanit } from './ek.js?v=11';
 /* Kazan Kepçe — kepçeyi daldır, aç canavarları doyur. Tek dosya, bağımlılık yok. */
 (() => {
 'use strict';
